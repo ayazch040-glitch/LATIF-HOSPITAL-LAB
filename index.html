@@ -1,1 +1,354 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latif Hospital Lab Management</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#172554}
+header{background:#075985;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:white;justify-content:center}
+button{border:0;border-radius:6px;padding:11px 16px;cursor:pointer;background:#0284c7;color:white;font-weight:bold}
+button:hover{opacity:.85}
+.active{background:#0c4a6e}
+main{max-width:1100px;margin:20px auto;padding:12px}
+.panel{background:white;padding:20px;border-radius:10px;margin-bottom:18px;box-shadow:0 2px 8px #0001}
+.hidden{display:none}
+h2{color:#075985;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+label{font-weight:bold;font-size:14px}
+input,select,textarea{width:100%;padding:11px;margin-top:6px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px}
+textarea{min-height:90px}
+.field{margin-bottom:13px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{flex:1;min-width:130px;background:#e0f2fe;padding:17px;border-radius:8px;text-align:center}
+.stat strong{display:block;font-size:26px;color:#0369a1}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#e0f2fe}
+.tablewrap{overflow-x:auto}
+.small{font-size:12px;color:#64748b}
+.danger{background:#dc2626}
+.green{background:#15803d}
+.orange{background:#c2410c}
+footer{text-align:center;padding:20px;color:#64748b}
+@media print{
+nav,button,.no-print,footer{display:none!important}
+body{background:white}
+.panel{box-shadow:none}
+#reportPrint{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>LATIF ORTHOPEDIC HOSPITAL</h1>
+<p>LABORATORY MANAGEMENT SYSTEM</p>
+<p>Muridke, Pakistan</p>
+</header>
+
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('registration')">New Patient</button>
+<button onclick="show('records')">Patient Records</button>
+<button onclick="show('results')">Enter Results</button>
+<button onclick="show('reports')">Lab Reports</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="panel">
+<h2>Lab Dashboard</h2>
+<div class="stats">
+<div class="stat">Total Patients<strong id="total">0</strong></div>
+<div class="stat">Pending Tests<strong id="pending">0</strong></div>
+<div class="stat">Completed<strong id="completed">0</strong></div>
+</div>
+<h3>Recent Patients</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Patient ID</th><th>Name</th><th>Test</th><th>Status</th></tr></thead>
+<tbody id="recent"></tbody>
+</table>
+</div>
+</section>
+
+<section id="registration" class="panel hidden">
+<h2>Patient Registration</h2>
+<form id="patientForm">
+<div class="grid">
+<div class="field">
+<label>Patient Name *</label>
+<input id="name" required>
+</div>
+<div class="field">
+<label>Age *</label>
+<input id="age" type="number" min="0" max="120" required>
+</div>
+<div class="field">
+<label>Gender *</label>
+<select id="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option><option>Female</option><option>Other</option>
+</select>
+</div>
+<div class="field">
+<label>Phone Number</label>
+<input id="phone" type="tel">
+</div>
+<div class="field">
+<label>Doctor Name</label>
+<input id="doctor">
+</div>
+<div class="field">
+<label>Test Date</label>
+<input id="testDate" type="date" required>
+</div>
+<div class="field">
+<label>Select Lab Test *</label>
+<select id="test" required>
+<option value="">Select Test</option>
+<option>CBC</option>
+<option>ESR</option>
+<option>CRP</option>
+<option>Blood Sugar</option>
+<option>HbA1c</option>
+<option>LFT</option>
+<option>RFT</option>
+<option>Urine DR</option>
+<option>Lipid Profile</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field">
+<label>Other Test Name</label>
+<input id="otherTest" placeholder="If Other selected">
+</div>
+</div>
+<button type="submit">REGISTER PATIENT</button>
+</form>
+</section>
+
+<section id="records" class="panel hidden">
+<h2>Patient Records</h2>
+<input id="search" placeholder="Search patient name or ID..." oninput="renderRecords()">
+<br><br>
+<div class="tablewrap">
+<table>
+<thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Test</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="recordRows"></tbody>
+</table>
+</div>
+</section>
+
+<section id="results" class="panel hidden">
+<h2>Enter Lab Results</h2>
+<div class="field">
+<label>Select Patient</label>
+<select id="resultPatient"></select>
+</div>
+<div class="field">
+<label>Test Result</label>
+<textarea id="resultText" placeholder="Enter verified laboratory findings and values..."></textarea>
+</div>
+<div class="field">
+<label>Remarks</label>
+<textarea id="remarks" placeholder="Additional remarks"></textarea>
+</div>
+<div class="field">
+<label>Technician Name</label>
+<input id="technician">
+</div>
+<button class="green" onclick="saveResult()">SAVE RESULT</button>
+</section>
+
+<section id="reports" class="panel hidden">
+<h2>Lab Reports</h2>
+<div class="field">
+<label>Select Patient</label>
+<select id="reportPatient" onchange="previewReport()"></select>
+</div>
+<div id="reportPrint">
+<h2>LATIF ORTHOPEDIC HOSPITAL</h2>
+<p>LABORATORY TEST REPORT</p>
+<hr>
+<div id="reportContent">Select a patient to view the report.</div>
+</div>
+<br>
+<button onclick="printReport()">PRINT REPORT</button>
+</section>
+
+</main>
+
+<footer>Latif Orthopedic Hospital & Physiotherapy Center</footer>
+
+<script>
+let patients = [];
+
+try {
+ patients = JSON.parse(sessionStorage.getItem("labPatients") || "[]");
+} catch(e) {
+ patients = [];
+}
+
+function saveData(){
+ sessionStorage.setItem("labPatients",JSON.stringify(patients));
+}
+
+function show(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ refresh();
+}
+
+document.getElementById("testDate").value =
+new Date().toLocaleDateString("en-CA");
+
+document.getElementById("patientForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ let test=document.getElementById("test").value;
+ if(test==="Other"){
+  test=document.getElementById("otherTest").value.trim();
+  if(!test){alert("Enter test name");return;}
+ }
+
+ const patient={
+  id:"LAB-"+Date.now(),
+  name:document.getElementById("name").value.trim(),
+  age:document.getElementById("age").value,
+  gender:document.getElementById("gender").value,
+  phone:document.getElementById("phone").value,
+  doctor:document.getElementById("doctor").value,
+  date:document.getElementById("testDate").value,
+  test:test,
+  result:"",
+  remarks:"",
+  technician:"",
+  status:"Pending"
+ };
+
+ patients.unshift(patient);
+ saveData();
+ this.reset();
+ document.getElementById("testDate").value=new Date().toLocaleDateString("en-CA");
+ alert("Patient registered successfully! ID: "+patient.id);
+ show("records");
+});
+
+function refresh(){
+ document.getElementById("total").textContent=patients.length;
+ document.getElementById("pending").textContent=patients.filter(p=>p.status==="Pending").length;
+ document.getElementById("completed").textContent=patients.filter(p=>p.status==="Completed").length;
+
+ document.getElementById("recent").innerHTML=patients.slice(0,5).map(p=>
+ `<tr><td>${esc(p.id)}</td><td>${esc(p.name)}</td><td>${esc(p.test)}</td><td>${esc(p.status)}</td></tr>`
+ ).join("");
+
+ renderRecords();
+ fillSelectors();
+}
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function renderRecords(){
+ const q=(document.getElementById("search")?.value||"").toLowerCase();
+ const rows=patients.filter(p=>
+ p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)
+ );
+
+ document.getElementById("recordRows").innerHTML=rows.map(p=>`
+ <tr>
+ <td>${esc(p.id)}</td>
+ <td>${esc(p.name)}</td>
+ <td>${esc(p.age)}</td>
+ <td>${esc(p.test)}</td>
+ <td>${esc(p.date)}</td>
+ <td>${esc(p.status)}</td>
+ <td><button onclick="selectPatient('${p.id}','results')">Results</button></td>
+ </tr>`).join("");
+}
+
+function fillSelectors(){
+ ["resultPatient","reportPatient"].forEach(id=>{
+ const el=document.getElementById(id);
+ const old=el.value;
+ el.innerHTML='<option value="">Select Patient</option>'+
+ patients.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} - ${esc(p.id)} (${esc(p.test)})</option>`).join("");
+ if(patients.some(p=>p.id===old))el.value=old;
+ });
+}
+
+function selectPatient(id,section){
+ show(section);
+ document.getElementById(section==="results"?"resultPatient":"reportPatient").value=id;
+ if(section==="reports")previewReport();
+}
+
+function saveResult(){
+ const id=document.getElementById("resultPatient").value;
+ const p=patients.find(x=>x.id===id);
+ const result=document.getElementById("resultText").value.trim();
+
+ if(!p){alert("Select a patient first.");return;}
+ if(!result){alert("Enter the test result.");return;}
+
+ p.result=result;
+ p.remarks=document.getElementById("remarks").value;
+ p.technician=document.getElementById("technician").value;
+ p.status="Completed";
+ saveData();
+ alert("Result saved successfully.");
+ refresh();
+}
+
+function previewReport(){
+ const id=document.getElementById("reportPatient").value;
+ const p=patients.find(x=>x.id===id);
+ if(!p){
+  document.getElementById("reportContent").textContent="Select a patient to view the report.";
+  return;
+ }
+
+ document.getElementById("reportContent").innerHTML=`
+ <p><b>Patient ID:</b> ${esc(p.id)}</p>
+ <p><b>Patient Name:</b> ${esc(p.name)}</p>
+ <p><b>Age:</b> ${esc(p.age)} &nbsp; <b>Gender:</b> ${esc(p.gender)}</p>
+ <p><b>Phone:</b> ${esc(p.phone)}</p>
+ <p><b>Referring Doctor:</b> ${esc(p.doctor)}</p>
+ <p><b>Test:</b> ${esc(p.test)}</p>
+ <p><b>Date:</b> ${esc(p.date)}</p>
+ <hr>
+ <h3>Test Results</h3>
+ <p style="white-space:pre-wrap">${esc(p.result||"Result Pending")}</p>
+ <h3>Remarks</h3>
+ <p style="white-space:pre-wrap">${esc(p.remarks)}</p>
+ <p><b>Technician:</b> ${esc(p.technician)}</p>
+ <p><b>Status:</b> ${esc(p.status)}</p>
+ <br><br>
+ <p>Authorized Laboratory Staff: __________________</p>
+ <p class="small">This report requires verification and authorized sign-off before clinical use.</p>`;
+}
+
+function printReport(){
+ if(!document.getElementById("reportPatient").value){
+  alert("Select a patient first.");return;
+ }
+ previewReport();
+ window.print();
+}
+
+refresh();
+</script>
+</body>
+</html>
+
