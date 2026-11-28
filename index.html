@@ -3,240 +3,209 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latif Hospital - Laboratory Report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latif Hospital Laboratory Report</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-    margin: 0;
-    padding: 25px;
-    background: #e9edf2;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #172b45;
+  margin:0;
+  padding:20px;
+  background:#e9edf2;
+  font-family:Arial,sans-serif;
+  color:#26384b;
 }
 
 .report {
-    width: 210mm;
-    min-height: 297mm;
-    margin: auto;
-    padding: 15mm 14mm;
-    background: white;
-    position: relative;
-    box-shadow: 0 2px 12px #999;
-    padding-bottom: 35mm;
+  width:210mm;
+  min-height:297mm;
+  margin:auto;
+  background:white;
+  padding:15mm 14mm 38mm;
+  position:relative;
+  box-shadow:0 2px 12px #aaa;
 }
 
 .header {
-    border-bottom: 4px solid #078caa;
-    padding-bottom: 14px;
-    margin-bottom: 22px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  border-bottom:4px solid #087f9d;
+  padding-bottom:15px;
+}
+
+.logo {
+  width:75px;
+  height:75px;
+  flex-shrink:0;
 }
 
 .hospital-name {
-    font-size: 27px;
-    font-weight: 800;
-    color: #123b70;
-    letter-spacing: .5px;
+  font-size:25px;
+  font-weight:800;
+  color:#123d70;
+  line-height:1.3;
 }
 
-.lab-title {
-    font-size: 18px;
-    font-weight: bold;
-    color: #078caa;
-    margin-top: 8px;
-    letter-spacing: 2px;
+.address {
+  font-size:11px;
+  color:#64758a;
+  margin-top:5px;
 }
 
-.tagline {
-    color: #388a69;
-    font-size: 12px;
-    font-weight: bold;
-    margin-top: 7px;
+.heading {
+  text-align:center;
+  font-size:18px;
+  font-weight:bold;
+  color:#123d70;
+  margin:23px 0;
 }
 
-.report-heading {
-    text-align: center;
-    font-size: 19px;
-    font-weight: bold;
-    color: #123b70;
-    margin: 20px 0;
-    text-transform: uppercase;
-}
-
-.patient-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 30px;
-    padding: 15px;
-    border: 1px solid #cbd8e4;
-    background: #f7fafc;
-    font-size: 13px;
+.patient {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px 25px;
+  background:#f6f9fc;
+  border:1px solid #d5e0e9;
+  padding:15px;
+  font-size:12px;
 }
 
 .field {
-    display: flex;
-    gap: 5px;
-    align-items: center;
+  display:flex;
+  align-items:center;
+  gap:5px;
 }
 
 .field strong {
-    min-width: 105px;
-    color: #24466b;
+  min-width:95px;
+  color:#24476a;
 }
 
 input, select {
-    font-family: inherit;
-    font-size: 13px;
-    border: none;
-    border-bottom: 1px solid #aebdca;
-    outline: none;
-    background: transparent;
-    padding: 4px;
-    width: 100%;
-    color: #172b45;
+  min-width:0;
+  width:100%;
+  border:0;
+  border-bottom:1px solid #aebdca;
+  background:transparent;
+  padding:5px;
+  font-size:12px;
+  color:#26384b;
+  outline:none;
 }
 
-.test-name {
-    margin-top: 28px;
-    margin-bottom: 12px;
-    text-align: left;
-    font-size: 20px;
-    font-weight: 800;
-    color: #123b70;
-    text-transform: uppercase;
-    border-left: 5px solid #0796ae;
-    padding: 8px 12px;
-    background: #f1f7fa;
+.test-selector {
+  margin-top:22px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.test-selector label {
+  font-weight:bold;
+  color:#123d70;
+  white-space:nowrap;
+}
+
+.test-selector select {
+  border:1px solid #b9c9d8;
+  padding:10px;
+  font-size:14px;
+}
+
+.test-title {
+  background:#edf5fa;
+  border-left:5px solid #078ba6;
+  padding:11px;
+  margin-top:20px;
+  color:#123d70;
+  font-size:18px;
+  font-weight:bold;
 }
 
 table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
+  width:100%;
+  border-collapse:collapse;
+  margin-top:12px;
+  font-size:12px;
 }
 
 thead {
-    background: #164b7e;
-    color: white;
+  background:#164b7e;
+  color:white;
 }
 
 th {
-    padding: 12px 8px;
-    text-align: left;
+  padding:12px 8px;
+  text-align:left;
 }
 
 td {
-    padding: 11px 8px;
-    border-bottom: 1px solid #dce3ea;
+  padding:11px 8px;
+  border-bottom:1px solid #dce3ea;
 }
 
 tbody tr:nth-child(even) {
-    background: #f5f8fb;
+  background:#f5f8fb;
 }
 
 td input {
-    border: none;
-    width: 100%;
+  border:0;
+  font-weight:bold;
 }
 
-.test-input {
-    font-weight: 600;
+.signature {
+  position:absolute;
+  bottom:13mm;
+  left:14mm;
+  right:14mm;
+  border-top:2px solid #078ba6;
+  padding-top:15px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  text-align:center;
+  gap:10px;
 }
 
-.result-input {
-    font-weight: bold;
-    color: #123b70;
+.signature strong {
+  font-size:12px;
+  color:#123d70;
 }
 
-.note {
-    margin-top: 25px;
-    font-size: 11px;
-    color: #777;
-    text-align: center;
-}
-
-.footer {
-    position: absolute;
-    bottom: 13mm;
-    left: 14mm;
-    right: 14mm;
-    border-top: 2px solid #078caa;
-    padding-top: 14px;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    text-align: center;
-    gap: 10px;
-}
-
-.footer div {
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.footer strong {
-    color: #123b70;
-    font-size: 12px;
-}
-
-.footer span {
-    color: #555;
-    font-size: 10px;
+.signature small {
+  display:block;
+  margin-top:5px;
+  font-size:10px;
+  color:#65758a;
 }
 
 .actions {
-    text-align: center;
-    margin: 20px auto;
+  text-align:center;
+  margin:15px;
 }
 
 button {
-    background: #164b7e;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    margin: 5px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
+  background:#164b7e;
+  color:white;
+  border:0;
+  padding:12px 25px;
+  margin:5px;
+  cursor:pointer;
+  border-radius:4px;
 }
 
-button:hover {
-    background: #078caa;
-}
-
-@page {
-    size: A4;
-    margin: 0;
-}
+@page { size:A4; margin:0; }
 
 @media print {
-    body {
-        padding: 0;
-        background: white;
-    }
-
-    .report {
-        width: 210mm;
-        min-height: 297mm;
-        margin: 0;
-        box-shadow: none;
-        padding: 15mm 14mm 35mm;
-    }
-
-    .actions, .no-print {
-        display: none !important;
-    }
-
-    input, select {
-        color: black;
-    }
-
-    .test-row:has(.result-input:placeholder-shown) {
-        display: none;
-    }
+  body { padding:0; background:white; }
+  .report {
+    width:210mm;
+    min-height:297mm;
+    margin:0;
+    box-shadow:none;
+  }
+  .actions,.no-print { display:none!important; }
 }
 </style>
 </head>
@@ -244,181 +213,218 @@ button:hover {
 <body>
 
 <div class="actions">
-    <button onclick="window.print()">PRINT REPORT</button>
-    <button onclick="location.reload()">RESET DEMO</button>
+  <button onclick="window.print()">PRINT REPORT</button>
+  <button onclick="location.reload()">RESET</button>
 </div>
 
 <div class="report">
 
-    <div class="header">
-        <div class="hospital-name">
-            LATIF ORTHOPEDIC HOSPITAL
-        </div>
+  <div class="header">
 
-        <div class="lab-title">
-            LABORATORY TESTS
-        </div>
+    <svg class="logo" viewBox="0 0 100 100"
+         xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="92" height="92"
+            rx="18" fill="#123d70"/>
+      <path d="M42 17 H58 V40 H82 V57 H58 V83 H42 V57 H18 V40 H42 Z"
+            fill="white"/>
+      <path d="M50 7 L56 14 H44 Z" fill="#20b3b5"/>
+    </svg>
 
-        <div class="tagline">
-            YOUR HEALTH IS OUR FIRST PRIORITY
-        </div>
+    <div>
+      <div class="hospital-name">
+        LATIF ORTHOPEDIC HOSPITAL
+      </div>
+      <div class="address">
+        MURIDKE, PUNJAB, PAKISTAN
+      </div>
+      <div class="address">
+        Laboratory Department
+      </div>
     </div>
 
-    <div class="report-heading">
-        LABORATORY INVESTIGATION REPORT
+  </div>
+
+  <div class="heading">
+    LABORATORY INVESTIGATION REPORT
+  </div>
+
+  <div class="patient">
+
+    <div class="field">
+      <strong>Patient Name:</strong>
+      <input placeholder="Patient Name">
     </div>
 
-    <div class="patient-details">
-
-        <div class="field">
-            <strong>Patient Name:</strong>
-            <input value="Demo Patient">
-        </div>
-
-        <div class="field">
-            <strong>MR Number:</strong>
-            <input value="DEMO-001">
-        </div>
-
-        <div class="field">
-            <strong>Age:</strong>
-            <input value="35 Years">
-        </div>
-
-        <div class="field">
-            <strong>Gender:</strong>
-            <select>
-                <option>Male</option>
-                <option>Female</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <strong>Ref. Doctor:</strong>
-            <input placeholder="Doctor Name">
-        </div>
-
-        <div class="field">
-            <strong>Report Date:</strong>
-            <input type="date" id="reportDate">
-        </div>
-
-        <div class="field">
-            <strong>Sample:</strong>
-            <input value="Serum">
-        </div>
-
-        <div class="field">
-            <strong>Report Time:</strong>
-            <input type="time" id="reportTime">
-        </div>
-
+    <div class="field">
+      <strong>MR Number:</strong>
+      <input placeholder="MR Number">
     </div>
 
-    <div class="test-name">
-        RENAL FUNCTION TESTS (RFT)
+    <div class="field">
+      <strong>Age:</strong>
+      <input placeholder="Age">
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th style="width:37%">TEST</th>
-                <th style="width:20%">RESULT</th>
-                <th style="width:18%">UNIT</th>
-                <th style="width:25%">NORMAL VALUE</th>
-            </tr>
-        </thead>
-
-        <tbody>
-
-            <tr class="test-row">
-                <td>Serum Urea</td>
-                <td><input class="result-input" value="28"></td>
-                <td>mg/dL</td>
-                <td>15 - 40</td>
-            </tr>
-
-            <tr class="test-row">
-                <td>Serum Creatinine</td>
-                <td><input class="result-input" value="0.9"></td>
-                <td>mg/dL</td>
-                <td>0.7 - 1.3</td>
-            </tr>
-
-            <tr class="test-row">
-                <td>Blood Urea Nitrogen</td>
-                <td><input class="result-input" value="13"></td>
-                <td>mg/dL</td>
-                <td>7 - 20</td>
-            </tr>
-
-            <tr class="test-row">
-                <td>Uric Acid</td>
-                <td><input class="result-input" value="5.2"></td>
-                <td>mg/dL</td>
-                <td>3.5 - 7.2</td>
-            </tr>
-
-            <tr class="test-row">
-                <td>Serum Sodium</td>
-                <td><input class="result-input" value="140"></td>
-                <td>mmol/L</td>
-                <td>135 - 145</td>
-            </tr>
-
-            <tr class="test-row">
-                <td>Serum Potassium</td>
-                <td><input class="result-input" value="4.1"></td>
-                <td>mmol/L</td>
-                <td>3.5 - 5.1</td>
-            </tr>
-
-            <tr class="test-row">
-                <td>Serum Chloride</td>
-                <td><input class="result-input" value="102"></td>
-                <td>mmol/L</td>
-                <td>98 - 107</td>
-            </tr>
-
-        </tbody>
-    </table>
-
-    <div class="note">
-        SAMPLE / DEMO REPORT — NOT VALID FOR CLINICAL USE
+    <div class="field">
+      <strong>Gender:</strong>
+      <select>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
     </div>
 
-    <div class="footer">
-
-        <div>
-            <strong>MR. AHSAN TUFAIL</strong><br>
-            <span>Medical Lab Technologist</span>
-        </div>
-
-        <div>
-            <strong>DR. LATIF SHEHZAD</strong><br>
-            <span>MBBS, MS Ortho (K.E.M.U)</span>
-        </div>
-
-        <div>
-            <strong>DR. ANEES CH</strong><br>
-            <span>Pathologist</span>
-        </div>
-
+    <div class="field">
+      <strong>Ref. Doctor:</strong>
+      <input placeholder="Doctor Name">
     </div>
+
+    <div class="field">
+      <strong>Report Date:</strong>
+      <input type="date">
+    </div>
+
+    <div class="field">
+      <strong>Sample:</strong>
+      <input id="sample" value="Serum">
+    </div>
+
+    <div class="field">
+      <strong>Report Time:</strong>
+      <input type="time">
+    </div>
+
+  </div>
+
+  <div class="test-selector no-print">
+    <label>Select Test:</label>
+    <select id="testSelect" onchange="changeTest()">
+      <option value="RFT">Renal Function Tests (RFT)</option>
+      <option value="LFT">Liver Function Tests (LFT)</option>
+      <option value="GLUCOSE">Plasma Glucose</option>
+    </select>
+  </div>
+
+  <div class="test-title" id="testTitle">
+    RENAL FUNCTION TESTS
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:38%">TEST</th>
+        <th style="width:20%">RESULT</th>
+        <th style="width:17%">UNIT</th>
+        <th style="width:25%">REFERENCE VALUE</th>
+      </tr>
+    </thead>
+    <tbody id="testRows"></tbody>
+  </table>
+
+  <div class="signature">
+
+    <div>
+      <strong>MR. AHSAN TUFAIL</strong>
+      <small>Medical Lab Technologist</small>
+    </div>
+
+    <div>
+      <strong>DR. LATIF SHEHZAD</strong>
+      <small>Authorized Signatory</small>
+    </div>
+
+    <div>
+      <strong>DR. ANEES CH.</strong>
+      <small>Consultant</small>
+    </div>
+
+  </div>
 
 </div>
 
 <script>
-const now = new Date();
 
-document.getElementById("reportDate").value =
-    now.getFullYear() + "-" +
-    String(now.getMonth() + 1).padStart(2, "0") + "-" +
-    String(now.getDate()).padStart(2, "0");
+const panels = {
 
-document.getElementById("reportTime").value =
-    String(now.getHours()).padStart(2, "0") + ":" +
-    String(now.getMinutes()).padStart(2, "0");
+RFT: {
+ title:"RENAL FUNCTION TESTS (RFT)",
+ sample:"Serum",
+ tests:[
+  ["Serum Urea","mg/dL","10 - 50"],
+  ["Serum BUN","mg/dL","8 - 22"],
+  ["Serum Creatinine","mg/dL","Male: 0.74 - 1.35; Female: 0.59 - 1.04"],
+  ["eGFR","mL/min/1.73m²","90 or above"]
+ ]
+},
+
+LFT: {
+ title:"LIVER FUNCTION TESTS (LFT)",
+ sample:"Serum",
+ tests:[
+  ["Serum Total Bilirubin","mg/dL","0.1 - 1.2"],
+  ["Serum Conjugated Bilirubin","mg/dL","Less than 0.5"],
+  ["Serum Unconjugated Bilirubin","mg/dL","0.1 - 1.0"],
+  ["Serum ALT (SGPT)","U/L","Less than 45"],
+  ["Serum AST (SGOT)","U/L","Less than 35"],
+  ["Serum Alkaline Phosphatase","U/L","50 - 116"],
+  ["Serum Gamma GT","U/L","Less than 59"],
+  ["Serum Total Protein","g/dL","6.0 - 8.5"],
+  ["Serum Albumin","g/dL","3.5 - 5.0"],
+  ["Serum Globulins","g/dL","1.8 - 3.5"],
+  ["A/G Ratio","","1.0 - 2.2"]
+ ]
+},
+
+GLUCOSE: {
+ title:"PLASMA GLUCOSE",
+ sample:"Plasma",
+ tests:[
+  ["Plasma Glucose","mg/dL","Use lab-validated fasting/random reference range"]
+ ]
+}
+
+};
+
+function changeTest() {
+
+ const key = document.getElementById("testSelect").value;
+ const panel = panels[key];
+
+ document.getElementById("testTitle").textContent =
+ panel.title;
+
+ document.getElementById("sample").value =
+ panel.sample;
+
+ const rows = document.getElementById("testRows");
+ rows.innerHTML = "";
+
+ panel.tests.forEach(test => {
+
+  const tr = document.createElement("tr");
+
+  const td1 = document.createElement("td");
+  td1.textContent = test[0];
+
+  const td2 = document.createElement("td");
+  const result = document.createElement("input");
+  result.placeholder = "Enter result";
+  td2.appendChild(result);
+
+  const td3 = document.createElement("td");
+  td3.textContent = test[1];
+
+  const td4 = document.createElement("td");
+  td4.textContent = test[2];
+
+  tr.append(td1,td2,td3,td4);
+  rows.appendChild(tr);
+
+ });
+
+}
+
+changeTest();
+
 </script>
 
 </body>
