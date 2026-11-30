@@ -5,92 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Latif Orthopedic Hospital - Laboratory Reports</title>
 <style>
-:root{--ink:#17212b;--muted:#5d6872;--line:#9aa3aa;--blue:#145b8f;--red:#d71920;--green:#16813b;--amber:#c07800;--paper:#fff}
+:root{--ink:#111;--muted:#4b5560;--line:#343a40;--blue:#174b70;--red:#c40018;--green:#16723b;--paper:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:#eef1f4;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-.toolbar{max-width:1100px;margin:18px auto;padding:16px;background:#fff;border:1px solid #d6dce1;border-radius:12px;box-shadow:0 3px 14px #17212b12}
-.toolbar h1{margin:0 0 6px;font-size:21px}.toolbar p{margin:0 0 14px;color:var(--muted);font-size:13px}
+body{margin:0;background:#edf0f2;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.toolbar{max-width:1120px;margin:18px auto;padding:17px;background:#fff;border:1px solid #cbd2d8;border-radius:8px}
+.toolbar h1{margin:0 0 6px;font-size:21px;color:#173d59}.toolbar p{margin:0 0 14px;color:#59636c;font-size:13px}
 .controls{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px}
-.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:12px;font-weight:700;color:#394653}
-input,select,textarea{width:100%;border:1px solid #bdc6ce;border-radius:6px;padding:8px;font:13px Arial;background:white;color:#17212b}
-input:focus,select:focus{outline:2px solid #8fc5e8;border-color:#3987b7}
+.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:12px;font-weight:700;color:#263746}
+input,select,textarea{width:100%;border:1px solid #aeb8c0;border-radius:4px;padding:8px;font:13px Arial;background:#fff;color:#111}
+input:focus,select:focus{outline:2px solid #9ac4df;border-color:#397ca4}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-button{border:0;border-radius:7px;padding:9px 14px;font-weight:700;cursor:pointer;background:#145b8f;color:#fff}
-button.secondary{background:#e8edf1;color:#263746;border:1px solid #cbd3da}
-button.danger{background:#a62a2a}
+button{border:0;border-radius:4px;padding:9px 14px;font-weight:700;cursor:pointer;background:#174b70;color:#fff}
+button.secondary{background:#eef2f5;color:#243746;border:1px solid #c5cdd3}button.danger{background:#a62a2a}
 .hint{font-size:11px;color:#65717b;margin-top:9px;line-height:1.45}
-#report{width:210mm;min-height:297mm;height:297mm;margin:18px auto;background:var(--paper);padding:9mm 10mm 7mm;box-shadow:0 4px 22px #17212b20;position:relative;display:flex;flex-direction:column;overflow:hidden}
-.report-head{display:grid;grid-template-columns:25mm 1fr;align-items:center;gap:5mm;border-bottom:1.5px solid #333;padding-bottom:4mm}
+#report{width:210mm;min-height:297mm;height:297mm;margin:18px auto;background:var(--paper);padding:8mm 10mm 7mm;box-shadow:0 4px 22px #17212b20;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.report-head{display:grid;grid-template-columns:25mm 1fr;align-items:center;gap:5mm;border-bottom:2px solid #1c1c1c;padding-bottom:3.5mm}
 .logo{width:23mm;height:23mm;object-fit:contain}
 .hospital{text-align:center;padding-right:22mm}
-.hospital h2{font-family:Georgia,'Times New Roman',serif;font-size:22pt;line-height:1;margin:0;font-weight:700;white-space:nowrap;letter-spacing:-.3px}
-.hospital div{font-family:Georgia,'Times New Roman',serif;font-size:12pt;font-weight:bold;margin-top:2mm}
-.patient-grid{display:grid;grid-template-columns:1fr 1fr;gap:1mm 10mm;padding:4mm 1mm 3mm;font-size:9.2pt}
-.patient-item{display:grid;grid-template-columns:39mm 1fr;min-height:5.4mm}
-.patient-item b{font-weight:700}
-.patient-item span{overflow-wrap:anywhere}
-.rule{border-top:1px solid #333;margin:1mm 0 5mm}
-.section-title{text-align:center;font-family:Georgia,serif;font-size:14pt;font-weight:bold;text-decoration:underline;margin:2mm 0 0}
-.sub-title{text-align:center;font-family:Georgia,serif;font-size:11pt;margin:0 0 3mm;text-transform:uppercase}
-table{width:100%;border-collapse:collapse;font-size:9.5pt}
-th{background:#e7eef3;border:1px solid #8b9ba7;padding:2mm 1.5mm;text-align:left;font-weight:700;color:#173e57;letter-spacing:.2px}
-td{padding:2mm 1.5mm;border-bottom:1px solid #e0e5e9;vertical-align:middle}
-td input{border:0;border-bottom:1px solid #d0d5da;border-radius:0;padding:3px 2px;background:transparent;font-size:9.5pt}
-td input:focus{outline:none;border-bottom:1px solid #145b8f}
-.result-cell input{font-weight:700;text-align:center}
-.unit-cell input,.range-cell input{text-align:center}
-.flag{font-weight:700}
-.flag.low,.result-low{color:#d71920}.flag.high,.result-high{color:#d71920}.flag.normal{color:#16813b}
-.status{font-size:8.5pt;font-weight:700}
-.graph-wrap{margin:5mm 0 3mm;border:1px solid #c8cdd1;padding:3mm}
-.graph-title{font-size:8pt;font-weight:bold;margin-bottom:2mm;color:#394653}
-.graph{display:grid;gap:2mm}
-.graph-row{display:grid;grid-template-columns:37mm 1fr 22mm;gap:3mm;align-items:center;font-size:8pt}
-.track{height:7px;background:#e8ebee;position:relative;border-radius:5px;overflow:hidden}
-.track .range{position:absolute;left:30%;width:40%;height:100%;background:#cfe8d4}
-.track .marker{position:absolute;top:-2px;width:3px;height:11px;background:#222}
-.graph-value{text-align:right;font-weight:bold}
-.interpret{font-size:8pt;color:#4c5862;margin-top:2mm}
-.method{font-size:8pt;margin-top:3mm;line-height:1.4}
-.comment{margin-top:3mm;font-size:8.5pt}
-.comment input{border:0;border-bottom:1px solid #bbb;border-radius:0}
-.verify{text-align:center;color:#176da2;font-weight:bold;font-size:9pt;margin-top:auto;margin-bottom:2mm;padding-top:4mm;flex-shrink:0}
-.footer{border-top:1px solid #333;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;padding-top:2mm;text-align:center;font-family:Georgia,serif;font-size:8.5pt;flex-shrink:0;margin-top:0}
-.footer strong{display:block;font-size:9pt}
-.footer small{display:block;font-size:7.5pt;margin-top:1mm}
-.footnote{text-align:center;font-size:7pt;color:#58636b;margin-top:2mm;flex-shrink:0}
-.badge{display:inline-block;padding:1px 5px;border-radius:3px;background:#edf1f4;font-size:7.5pt}
+.hospital h2{font-family:Georgia,'Times New Roman',serif;font-size:21pt;line-height:1.05;margin:0;font-weight:700;white-space:nowrap;letter-spacing:-.25px;color:#111}
+.hospital div{font-family:Georgia,'Times New Roman',serif;font-size:10pt;font-weight:bold;margin-top:2mm;letter-spacing:.4px}
+.patient-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;padding:3.5mm 2mm 3mm;font-size:8.7pt;border-bottom:1px solid #333}
+.patient-item{display:grid;grid-template-columns:37mm 1fr;min-height:5.2mm;align-items:center}
+.patient-item b{font-weight:700}.patient-item span{overflow-wrap:anywhere}
+.rule{border-top:0;margin:0 0 2mm}
+.section-title{text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:13pt;font-weight:bold;margin:3mm 0 1mm;letter-spacing:.5px}
+.sub-title{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:10pt;font-weight:bold;margin:0 0 3mm;text-transform:uppercase;letter-spacing:.8px}
+table{width:100%;border-collapse:collapse;font-size:9pt;border:1px solid #333}
+th{background:#e9edf0;border:1px solid #333;padding:2.1mm 1.5mm;text-align:left;font-weight:700;color:#111;letter-spacing:.15px}
+td{padding:1.8mm 1.5mm;border:1px solid #aeb4b9;vertical-align:middle}
+td input{border:0;border-bottom:1px dotted #aeb4b9;border-radius:0;padding:3px 2px;background:transparent;font-size:9pt;color:#111}
+td input:focus{outline:none;border-bottom:1px solid #174b70}
+.result-cell input{font-weight:700;text-align:center}.unit-cell input,.range-cell input{text-align:center}
+.flag{font-weight:700}.flag.low,.result-low{color:#c40018}.flag.high,.result-high{color:#c40018}.flag.normal{color:#16723b}
+.status{font-size:8pt;font-weight:700}.status.low,.status.high{color:#c40018}.status.normal{color:#16723b}.status.review{color:#555}
+.graph-wrap{margin:4mm 0 2mm;border:1px solid #777;padding:2.5mm 3mm}
+.graph-title{font-size:8pt;font-weight:bold;margin-bottom:2mm;color:#222;text-transform:uppercase;letter-spacing:.4px}
+.graph{display:grid;gap:1.8mm}.graph-row{display:grid;grid-template-columns:37mm 1fr 25mm;gap:3mm;align-items:center;font-size:7.7pt}
+.track{height:7px;background:#e9ecef;position:relative;border:1px solid #b6bec5;border-radius:0;overflow:hidden}.track .range{position:absolute;height:100%;background:#cce5d3}.track .marker{position:absolute;top:-2px;width:3px;height:11px;background:#111}.graph-value{text-align:right;font-weight:bold}
+.interpret{font-size:7.5pt;color:#4c5862;margin-top:2mm}.method{font-size:7.8pt;margin-top:2.5mm;line-height:1.4}.comment{margin-top:2.5mm;font-size:8.2pt}.comment input{border:0;border-bottom:1px solid #777;border-radius:0}
+.verify{text-align:center;color:#174b70;font-weight:bold;font-size:8.5pt;margin-top:auto;margin-bottom:2mm;padding-top:3mm;flex-shrink:0}
+.footer{border-top:1px solid #222;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;padding-top:2mm;text-align:center;font-family:Georgia,serif;font-size:8pt;flex-shrink:0;margin-top:0}
+.footer strong{display:block;font-size:8.5pt}.footer small{display:block;font-size:7pt;margin-top:1mm}.footnote{text-align:center;font-size:6.8pt;color:#444;margin-top:1.5mm;flex-shrink:0}
+.badge{display:inline-block;padding:1px 5px;border-radius:2px;background:#edf1f4;font-size:7.5pt}
 @media(max-width:800px){#report{width:100%;height:auto;min-height:0;margin:0;padding:16px;overflow:visible}.controls{grid-template-columns:1fr 1fr}.hospital h2{font-size:17px;white-space:normal}.patient-grid{grid-template-columns:1fr}.patient-item{grid-template-columns:145px 1fr}.report-head{grid-template-columns:60px 1fr}.logo{width:55px;height:55px}.hospital{padding:0}}
 @page{size:A4;margin:0}
-@media print{
- body{background:#fff}
- .toolbar{display:none!important}
- #report{width:210mm;height:297mm;min-height:297mm;margin:0;box-shadow:none;padding:9mm 10mm 7mm;page-break-after:avoid;overflow:hidden;display:flex;flex-direction:column}
- .report-head{padding-bottom:3mm}
- .patient-grid{padding-top:3mm;padding-bottom:2mm}
- .rule{margin-bottom:4mm}
- td{padding:1.7mm 1.5mm}
- .graph-wrap{margin:4mm 0 2mm}
- button{display:none}
- input{color:#111!important}
- .verify{margin-top:auto!important}
- .footer,.footnote{flex-shrink:0}
- #report{break-inside:avoid;page-break-inside:avoid}
- .report-head,.patient-grid,.graph-wrap,.footer{break-inside:avoid;page-break-inside:avoid}
-}
+@media print{body{background:#fff}.toolbar{display:none!important}#report{width:210mm;height:297mm;min-height:297mm;margin:0;box-shadow:none;padding:8mm 10mm 7mm;page-break-after:avoid;overflow:hidden;display:flex;flex-direction:column}.report-head{padding-bottom:3mm}.patient-grid{padding-top:3mm;padding-bottom:2.5mm}.rule{margin-bottom:2mm}td{padding:1.7mm 1.5mm}.graph-wrap{margin:3mm 0 2mm}button{display:none}input{color:#111!important}.verify{margin-top:auto!important}.footer,.footnote{flex-shrink:0}#report{break-inside:avoid;page-break-inside:avoid}.report-head,.patient-grid,.graph-wrap,.footer{break-inside:avoid;page-break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="toolbar">
-  <h1>LATIF HOSPITAL — Laboratory Report Builder</h1>
-  <p>Patient details enter karein, test select karein aur results fill karke “Print A4 Report” dabayein. Har selected test ka report ek A4 page par print hoga.</p>
+  <h1>LATIF ORTHOPEDIC HOSPITAL — Laboratory Report System</h1>
+  <p>MR Number aur PT ID automatically generate honge. Patient details enter karein, test select karein aur results fill karke “Print A4 Report” dabayein. Traditional hospital-style A4 laboratory report tayyar hogi.</p>
   <div class="controls">
     <div class="field"><label>Patient Name</label><input id="pName"></div>
     <div class="field"><label>Father / Husband Name</label><input id="pFather"></div>
     <div class="field"><label>Age</label><input id="pAge" placeholder="e.g. 30"></div>
     <div class="field"><label>Sex</label><select id="pSex"><option>Male</option><option>Female</option><option>Other</option></select></div>
     <div class="field"><label>Blood Group</label><input id="pBlood" placeholder="----"></div>
-    <div class="field"><label>MR #</label><input id="pMr"></div>
+    <div class="field"><label>MR Number (Auto)</label><input id="pMr" readonly></div>
+    <div class="field"><label>PT ID (Auto)</label><input id="pPtId" readonly></div>
     <div class="field"><label>Lab #</label><input id="pLab"></div>
     <div class="field"><label>Reporting Date</label><input id="pDate" type="date"></div>
     <div class="field"><label>Registration Location</label><input id="pReg" value="MURIDKE"></div>
@@ -111,7 +84,7 @@ td input:focus{outline:none;border-bottom:1px solid #145b8f}
     <button class="secondary" onclick="saveDraft()">Save Draft on This Device</button>
     <button class="secondary" onclick="loadDraft()">Load Saved Draft</button>
   </div>
-  <div class="hint">Note: Normal ranges below are starter values and must be checked/approved against Latif Hospital laboratory SOP, analyzer, method, age and sex before clinical use. This page is a report-entry template, not a validated LIS. Data is stored only if you use Save Draft; it is not automatically sent to a server.</div>
+  <div class="hint">Note: Normal ranges below are starter values and must be checked/approved against Latif Hospital laboratory SOP, analyzer, method, age and sex before clinical use. This page is a report-entry template, not a validated LIS. Auto IDs browser par generate hote hain; multi-computer central numbering ke liye database integration zaroori hai. Data is stored only if you use Save Draft; it is not automatically sent to a server.</div>
 </div>
 
 <main id="report">
@@ -200,17 +173,32 @@ const profiles = {
 let current="CBC";
 const $=id=>document.getElementById(id);
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function makeAutoId(prefix){
+ const now=new Date();
+ const y=now.getFullYear();
+ const m=String(now.getMonth()+1).padStart(2,"0");
+ const d=String(now.getDate()).padStart(2,"0");
+ let random;
+ if(window.crypto && window.crypto.getRandomValues){const a=new Uint32Array(1);window.crypto.getRandomValues(a);random=String(a[0]%1000000).padStart(6,"0");}
+ else random=String(Math.floor(Math.random()*1000000)).padStart(6,"0");
+ return `${prefix}-${y}${m}${d}-${random}`;
+}
+function assignPatientIds(){
+ if(!$ ("pMr").value) $("pMr").value=makeAutoId("MR");
+ if(!$ ("pPtId").value) $("pPtId").value=makeAutoId("PT");
+}
 function init(){
+ assignPatientIds();
  const sel=$("testSelect"); Object.keys(profiles).forEach(k=>{let o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});
  sel.addEventListener("change",()=>{current=sel.value;render()});
  $("pDate").value=new Date().toISOString().slice(0,10);
-  ["pName","pFather","pAge","pSex","pBlood","pMr","pLab","pDate","pReg","pDest","pRef","pConsult"].forEach(id=>$(id).addEventListener("input",renderPatient));
+  ["pName","pFather","pAge","pSex","pBlood","pMr","pPtId","pLab","pDate","pReg","pDest","pRef","pConsult"].forEach(id=>$(id).addEventListener("input",()=>{renderPatient();updateView()}));
  sel.value=current;render();
 }
 function renderPatient(){
  const date=$("pDate").value?new Date($("pDate").value+"T00:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase():"";
- const left=[["Patient Name",$("pName").value],["Father / Husband Name",$("pFather").value],["Age / Sex",[$("pAge").value,$("pAge").value?"Years":"",$("pSex").value].filter(Boolean).join(" / ")],["Blood Group",$("pBlood").value||"----"],["MR #",$("pMr").value],["Lab #",$("pLab").value]];
- const right=[["Reporting Date",date],["Registration Location",$("pReg").value],["Destination Location",$("pDest").value],["Reference",$("pRef").value],["Consultant",$("pConsult").value],["",""]];
+ const left=[["Patient Name",$("pName").value],["Father / Husband Name",$("pFather").value],["Age / Sex",[$("pAge").value,$("pAge").value?"Years":"",$("pSex").value].filter(Boolean).join(" / ")],["Blood Group",$("pBlood").value||"----"],["MR Number",$("pMr").value],["PT ID",$("pPtId").value],["Lab #",$("pLab").value]];
+ const right=[["Reporting Date",date],["Registration Location",$("pReg").value],["Destination Location",$("pDest").value],["Reference",$("pRef").value],["Consultant",$("pConsult").value],["", ""],["", ""]];
  $("patientInfo").innerHTML=[left,right].map(col=>col.map(([a,b])=>`<div class="patient-item"><b>${esc(a)}${a?" :":""}</b><span>${esc(b)}</span></div>`).join("")).join("");
 }
 function render(){
@@ -231,22 +219,41 @@ function rowHTML(r,i){return `<tr data-index="${i}">
 function addRow(){let tr=document.createElement("tr");tr.innerHTML=`<td><input class="test-name" value="New Parameter"></td><td class="result-cell"><input class="test-result"></td><td class="unit-cell"><input class="test-unit"></td><td class="range-cell"><input class="test-range"></td><td style="text-align:center"><span class="status">—</span></td>`;$("resultRows").appendChild(tr);tr.querySelectorAll("input").forEach(i=>i.addEventListener("input",updateView));updateView()}
 function resetResults(){document.querySelectorAll(".test-result").forEach(i=>i.value="");updateView()}
 function getStatus(v,lo,hi){if(v===""||v===null||v===undefined||!Number.isFinite(Number(v)))return "—";if(lo===null||hi===null)return "REVIEW";let n=Number(v);return n<lo?"LOW":n>hi?"HIGH":"NORMAL"}
+function rangeBounds(rangeText, sex){
+ const text=String(rangeText||"").trim(); if(!text) return null;
+ let chosen=text;
+ const parts=text.split(/;|\n/).map(x=>x.trim()).filter(Boolean);
+ const sexPart=parts.find(x=>new RegExp(sex,"i").test(x));
+ if(sexPart) chosen=sexPart.replace(/^(male|female)\s*/i,"");
+ const nums=(chosen.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+ if(!nums.length) return null;
+ if(/(up to|less than|below|<)/i.test(chosen) || /^\s*</.test(chosen)) return {lo:-Infinity,hi:nums[0]};
+ if(/(above|greater than|more than|>)/i.test(chosen) || /^\s*>/.test(chosen)) return {lo:nums[0],hi:Infinity};
+ if(nums.length>=2) return {lo:Math.min(nums[0],nums[1]),hi:Math.max(nums[0],nums[1])};
+ return {lo:0,hi:nums[0]};
+}
 function updateView(){
- let graph=[];document.querySelectorAll("#resultRows tr").forEach(tr=>{
-  let v=tr.querySelector(".test-result").value;let r=tr.querySelector(".test-range").value;
-  let original=profiles[current].rows[Number(tr.dataset.index)]||[];
-  let status=getStatus(v,original[4]??null,original[5]??null);
-  let cell=tr.querySelector(".status");cell.textContent=status;cell.className="status "+(status==="NORMAL"?"normal":status==="LOW"?"low":status==="HIGH"?"high":"");
-  let result=tr.querySelector(".test-result");result.classList.toggle("result-low",status==="LOW");result.classList.toggle("result-high",status==="HIGH");
-  if(v!==""&&Number.isFinite(Number(v))&&original[4]!==null&&original[5]!==null){
-   let n=Number(v),lo=Number(original[4]),hi=Number(original[5]);let min=Math.min(lo,n,0),max=Math.max(hi,n,1);let pos=Math.max(0,Math.min(100,(n-min)/(max-min)*100));graph.push({name:tr.querySelector(".test-name").value,value:v,unit:tr.querySelector(".test-unit").value,pos,status});
+ let graph=[];
+ document.querySelectorAll("#resultRows tr").forEach(tr=>{
+  const result=tr.querySelector(".test-result"), rangeInput=tr.querySelector(".test-range");
+  const v=String(result.value).trim(), bounds=rangeBounds(rangeInput.value,$("pSex").value);
+  let status="—";
+  if(v!=="" && Number.isFinite(Number(v)) && bounds){const n=Number(v);status=n<bounds.lo?"LOW":n>bounds.hi?"HIGH":"NORMAL";}
+  else if(v!=="" && !Number.isFinite(Number(v))) status="REVIEW";
+  const cell=tr.querySelector(".status");cell.textContent=status;cell.className="status "+(status==="NORMAL"?"normal":status==="LOW"?"low":status==="HIGH"?"high":"review");
+  result.classList.toggle("result-low",status==="LOW");result.classList.toggle("result-high",status==="HIGH");
+  if(v!=="" && Number.isFinite(Number(v)) && bounds && Number.isFinite(bounds.lo) && Number.isFinite(bounds.hi) && bounds.hi>bounds.lo){
+   const n=Number(v), span=bounds.hi-bounds.lo, min=bounds.lo-span*.5, max=bounds.hi+span*.5;
+   const pos=Math.max(0,Math.min(100,(n-min)/(max-min)*100));
+   const left=(bounds.lo-min)/(max-min)*100, width=(bounds.hi-bounds.lo)/(max-min)*100;
+   graph.push({name:tr.querySelector(".test-name").value,value:v,unit:tr.querySelector(".test-unit").value,pos,left,width,status});
   }
  });
  $("graphWrap").style.display=graph.length?"block":"none";
- $("graph").innerHTML=graph.slice(0,12).map(g=>`<div class="graph-row"><b>${esc(g.name)}</b><div class="track"><div class="range"></div><div class="marker" style="left:${g.pos}%"></div></div><div class="graph-value">${esc(g.value)} ${esc(g.unit)}</div></div>`).join("");
+ $("graph").innerHTML=graph.slice(0,12).map(g=>`<div class="graph-row"><b>${esc(g.name)}</b><div class="track"><div class="range" style="left:${g.left}%;width:${g.width}%"></div><div class="marker" style="left:${g.pos}%"></div></div><div class="graph-value">${esc(g.value)} ${esc(g.unit)}</div></div>`).join("");
  renderPatient();
 }
-function saveDraft(){let data={patient:{},test:current,rows:[]};["pName","pFather","pAge","pSex","pBlood","pMr","pLab","pDate","pReg","pDest","pRef","pConsult"].forEach(id=>data.patient[id]=$(id).value);document.querySelectorAll("#resultRows tr").forEach(tr=>data.rows.push([...tr.querySelectorAll("input")].map(i=>i.value)));localStorage.setItem("latifLabDraft",JSON.stringify(data));alert("Draft is device par save ho gaya.");}
+function saveDraft(){let data={patient:{},test:current,rows:[]};["pName","pFather","pAge","pSex","pBlood","pMr","pPtId","pLab","pDate","pReg","pDest","pRef","pConsult"].forEach(id=>data.patient[id]=$(id).value);document.querySelectorAll("#resultRows tr").forEach(tr=>data.rows.push([...tr.querySelectorAll("input")].map(i=>i.value)));localStorage.setItem("latifLabDraft",JSON.stringify(data));alert("Draft is device par save ho gaya.");}
 function loadDraft(){let raw=localStorage.getItem("latifLabDraft");if(!raw){alert("Koi saved draft nahi mila.");return}let d=JSON.parse(raw);Object.entries(d.patient||{}).forEach(([k,v])=>$(k).value=v);current=d.test||"RFT";$("testSelect").value=current;render();document.querySelectorAll("#resultRows tr").forEach((tr,i)=>{if(d.rows?.[i])tr.querySelectorAll("input").forEach((inp,j)=>inp.value=d.rows[i][j]??"")});updateView();}
 init();
 </script>
