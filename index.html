@@ -75,6 +75,8 @@ td input:focus{outline:none;border-bottom:1px solid #145b8f}
  input{color:#111!important}
  .verify{margin-top:auto!important}
  .footer,.footnote{flex-shrink:0}
+ #report{break-inside:avoid;page-break-inside:avoid}
+ .report-head,.patient-grid,.graph-wrap,.footer{break-inside:avoid;page-break-inside:avoid}
 }
 </style>
 </head>
@@ -202,7 +204,7 @@ function init(){
  const sel=$("testSelect"); Object.keys(profiles).forEach(k=>{let o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});
  sel.addEventListener("change",()=>{current=sel.value;render()});
  $("pDate").value=new Date().toISOString().slice(0,10);
- $("pName").addEventListener("input",renderPatient); ["pFather","","pSex","pBlood","pMr","pLab","pDate","pReg","pDest","pRef","pConsult"].forEach(id=>$(id).addEventListener("input",renderPatient));
+  ["pName","pFather","pAge","pSex","pBlood","pMr","pLab","pDate","pReg","pDest","pRef","pConsult"].forEach(id=>$(id).addEventListener("input",renderPatient));
  sel.value=current;render();
 }
 function renderPatient(){
@@ -244,7 +246,7 @@ function updateView(){
  $("graph").innerHTML=graph.slice(0,12).map(g=>`<div class="graph-row"><b>${esc(g.name)}</b><div class="track"><div class="range"></div><div class="marker" style="left:${g.pos}%"></div></div><div class="graph-value">${esc(g.value)} ${esc(g.unit)}</div></div>`).join("");
  renderPatient();
 }
-function saveDraft(){let data={patient:{},test:current,rows:[]};["pName","","pAge","pSex","pBlood","pMr","pLab","pDate","pReg","pDest","pRef","pConsult"].forEach(id=>data.patient[id]=$(id).value);document.querySelectorAll("#resultRows tr").forEach(tr=>data.rows.push([...tr.querySelectorAll("input")].map(i=>i.value)));localStorage.setItem("latifLabDraft",JSON.stringify(data));alert("Draft is device par save ho gaya.");}
+function saveDraft(){let data={patient:{},test:current,rows:[]};["pName","pFather","pAge","pSex","pBlood","pMr","pLab","pDate","pReg","pDest","pRef","pConsult"].forEach(id=>data.patient[id]=$(id).value);document.querySelectorAll("#resultRows tr").forEach(tr=>data.rows.push([...tr.querySelectorAll("input")].map(i=>i.value)));localStorage.setItem("latifLabDraft",JSON.stringify(data));alert("Draft is device par save ho gaya.");}
 function loadDraft(){let raw=localStorage.getItem("latifLabDraft");if(!raw){alert("Koi saved draft nahi mila.");return}let d=JSON.parse(raw);Object.entries(d.patient||{}).forEach(([k,v])=>$(k).value=v);current=d.test||"RFT";$("testSelect").value=current;render();document.querySelectorAll("#resultRows tr").forEach((tr,i)=>{if(d.rows?.[i])tr.querySelectorAll("input").forEach((inp,j)=>inp.value=d.rows[i][j]??"")});updateView();}
 init();
 </script>
