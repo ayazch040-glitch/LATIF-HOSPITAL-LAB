@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Latif Orthopedic Hospital - Laboratory Reports</title>
 <style>
-:root{--ink:#111;--muted:#4b5560;--line:#343a40;--blue:#174b70;--red:#c40018;--green:#16723b;--paper:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:#edf0f2;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+:root{--ink:#111;--muted:#4b5560;--line:#343a40;--blue:#174b70;--red:#c40018;--green:#16723b;--paper:#fff;--font: "Segoe UI", Aptos, Calibri, Arial, sans-serif}
+*{box-sizing:border-box;font-family:var(--font)}
+body{margin:0;background:#edf0f2;color:var(--ink);font-family:var(--font)}
 .toolbar{max-width:1120px;margin:18px auto;padding:17px;background:#fff;border:1px solid #cbd2d8;border-radius:8px}
 .toolbar h1{margin:0 0 6px;font-size:21px;color:#173d59}.toolbar p{margin:0 0 14px;color:#59636c;font-size:13px}
 .controls{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px}
 .field{display:flex;flex-direction:column;gap:4px}.field label{font-size:12px;font-weight:700;color:#263746}
-input,select,textarea{width:100%;border:1px solid #aeb8c0;border-radius:4px;padding:8px;font:13px Arial;background:#fff;color:#111}
+input,select,textarea{width:100%;border:1px solid #aeb8c0;border-radius:4px;padding:8px;font:13px var(--font);background:#fff;color:#111}
 input:focus,select:focus{outline:2px solid #9ac4df;border-color:#397ca4}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 button{border:0;border-radius:4px;padding:9px 14px;font-weight:700;cursor:pointer;background:#174b70;color:#fff}
@@ -22,14 +22,14 @@ button.secondary{background:#eef2f5;color:#243746;border:1px solid #c5cdd3}butto
 .report-head{display:grid;grid-template-columns:25mm 1fr;align-items:center;gap:5mm;border-bottom:2px solid #1c1c1c;padding-bottom:3.5mm}
 .logo{width:23mm;height:23mm;object-fit:contain}
 .hospital{text-align:center;padding-right:22mm}
-.hospital h2{font-family:Georgia,'Times New Roman',serif;font-size:21pt;line-height:1.05;margin:0;font-weight:700;white-space:nowrap;letter-spacing:-.25px;color:#111}
-.hospital div{font-family:Georgia,'Times New Roman',serif;font-size:10pt;font-weight:bold;margin-top:2mm;letter-spacing:.4px}
+.hospital h2{font-family:var(--font);font-size:21pt;line-height:1.05;margin:0;font-weight:700;white-space:nowrap;letter-spacing:-.25px;color:#111}
+.hospital div{font-family:var(--font);font-size:10pt;font-weight:bold;margin-top:2mm;letter-spacing:.4px}
 .patient-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;padding:3.5mm 2mm 3mm;font-size:8.7pt;border-bottom:1px solid #333}
 .patient-item{display:grid;grid-template-columns:37mm 1fr;min-height:5.2mm;align-items:center}
 .patient-item b{font-weight:700}.patient-item span{overflow-wrap:anywhere}
 .rule{border-top:0;margin:0 0 2mm}
-.section-title{text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:13pt;font-weight:bold;margin:3mm 0 1mm;letter-spacing:.5px}
-.sub-title{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:10pt;font-weight:bold;margin:0 0 3mm;text-transform:uppercase;letter-spacing:.8px}
+.section-title{text-align:center;font-family:var(--font);font-size:13pt;font-weight:bold;margin:3mm 0 1mm;letter-spacing:.5px}
+.sub-title{text-align:center;font-family:var(--font);font-size:10pt;font-weight:bold;margin:0 0 3mm;text-transform:uppercase;letter-spacing:.8px}
 table{width:100%;border-collapse:collapse;font-size:9pt;border:1px solid #333}
 th{background:#e9edf0;border:1px solid #333;padding:2.1mm 1.5mm;text-align:left;font-weight:700;color:#111;letter-spacing:.15px}
 td{padding:1.8mm 1.5mm;border:1px solid #aeb4b9;vertical-align:middle}
@@ -44,7 +44,7 @@ td input:focus{outline:none;border-bottom:1px solid #174b70}
 .track{height:7px;background:#e9ecef;position:relative;border:1px solid #b6bec5;border-radius:0;overflow:hidden}.track .range{position:absolute;height:100%;background:#cce5d3}.track .marker{position:absolute;top:-2px;width:3px;height:11px;background:#111}.graph-value{text-align:right;font-weight:bold}
 .interpret{font-size:7.5pt;color:#4c5862;margin-top:2mm}.method{font-size:7.8pt;margin-top:2.5mm;line-height:1.4}.comment{margin-top:2.5mm;font-size:8.2pt}.comment input{border:0;border-bottom:1px solid #777;border-radius:0}
 .verify{text-align:center;color:#174b70;font-weight:bold;font-size:8.5pt;margin-top:auto;margin-bottom:2mm;padding-top:3mm;flex-shrink:0}
-.footer{border-top:1px solid #222;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;padding-top:2mm;text-align:center;font-family:Georgia,serif;font-size:8pt;flex-shrink:0;margin-top:0}
+.footer{border-top:1px solid #222;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;padding-top:2mm;text-align:center;font-family:var(--font);font-size:8pt;flex-shrink:0;margin-top:0}
 .footer strong{display:block;font-size:8.5pt}.footer small{display:block;font-size:7pt;margin-top:1mm}.footnote{text-align:center;font-size:6.8pt;color:#444;margin-top:1.5mm;flex-shrink:0}
 .badge{display:inline-block;padding:1px 5px;border-radius:2px;background:#edf1f4;font-size:7.5pt}
 @media(max-width:800px){#report{width:100%;height:auto;min-height:0;margin:0;padding:16px;overflow:visible}.controls{grid-template-columns:1fr 1fr}.hospital h2{font-size:17px;white-space:normal}.patient-grid{grid-template-columns:1fr}.patient-item{grid-template-columns:145px 1fr}.report-head{grid-template-columns:60px 1fr}.logo{width:55px;height:55px}.hospital{padding:0}}
@@ -61,14 +61,12 @@ td input:focus{outline:none;border-bottom:1px solid #174b70}
     <div class="field"><label>Father / Husband Name</label><input id="pFather"></div>
     <div class="field"><label>Age</label><input id="pAge" placeholder="e.g. 30"></div>
     <div class="field"><label>Sex</label><select id="pSex"><option>Male</option><option>Female</option><option>Other</option></select></div>
-    <div class="field"><label>Blood Group</label><input id="pBlood" placeholder="----"></div>
     <div class="field"><label>MR Number (Auto)</label><input id="pMr" readonly></div>
     <div class="field"><label>PT ID (Auto)</label><input id="pPtId" readonly></div>
     <div class="field"><label>Lab #</label><input id="pLab"></div>
     <div class="field"><label>Reporting Date</label><input id="pDate" type="date"></div>
     <div class="field"><label>Registration Location</label><input id="pReg" value="MURIDKE"></div>
     <div class="field"><label>Destination Location</label><input id="pDest" value="MURIDKE"></div>
-    <div class="field"><label>Reference</label><input id="pRef" value="SELF"></div>
     <div class="field"><label>Consultant</label><input id="pConsult" value="SELF"></div>
   </div>
   <div class="controls" style="margin-top:10px">
@@ -192,13 +190,13 @@ function init(){
  const sel=$("testSelect"); Object.keys(profiles).forEach(k=>{let o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});
  sel.addEventListener("change",()=>{current=sel.value;render()});
  $("pDate").value=new Date().toISOString().slice(0,10);
-  ["pName","pFather","pAge","pSex","pBlood","pMr","pPtId","pLab","pDate","pReg","pDest","pRef","pConsult"].forEach(id=>$(id).addEventListener("input",()=>{renderPatient();updateView()}));
+  ["pName","pFather","pAge","pSex","pMr","pPtId","pLab","pDate","pReg","pDest","pConsult"].forEach(id=>$(id).addEventListener("input",()=>{renderPatient();updateView()}));
  sel.value=current;render();
 }
 function renderPatient(){
  const date=$("pDate").value?new Date($("pDate").value+"T00:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase():"";
- const left=[["Patient Name",$("pName").value],["Father / Husband Name",$("pFather").value],["Age / Sex",[$("pAge").value,$("pAge").value?"Years":"",$("pSex").value].filter(Boolean).join(" / ")],["Blood Group",$("pBlood").value||"----"],["MR Number",$("pMr").value],["PT ID",$("pPtId").value],["Lab #",$("pLab").value]];
- const right=[["Reporting Date",date],["Registration Location",$("pReg").value],["Destination Location",$("pDest").value],["Reference",$("pRef").value],["Consultant",$("pConsult").value],["", ""],["", ""]];
+ const left=[["Patient Name",$("pName").value],["Father / Husband Name",$("pFather").value],["Age / Sex",[$("pAge").value,$("pAge").value?"Years":"",$("pSex").value].filter(Boolean).join(" / ")],["MR Number",$("pMr").value],["PT ID",$("pPtId").value],["Lab #",$("pLab").value]];
+ const right=[["Reporting Date",date],["Registration Location",$("pReg").value],["Destination Location",$("pDest").value],["Consultant",$("pConsult").value],["", ""],["", ""]];
  $("patientInfo").innerHTML=[left,right].map(col=>col.map(([a,b])=>`<div class="patient-item"><b>${esc(a)}${a?" :":""}</b><span>${esc(b)}</span></div>`).join("")).join("");
 }
 function render(){
@@ -253,7 +251,7 @@ function updateView(){
  $("graph").innerHTML=graph.slice(0,12).map(g=>`<div class="graph-row"><b>${esc(g.name)}</b><div class="track"><div class="range" style="left:${g.left}%;width:${g.width}%"></div><div class="marker" style="left:${g.pos}%"></div></div><div class="graph-value">${esc(g.value)} ${esc(g.unit)}</div></div>`).join("");
  renderPatient();
 }
-function saveDraft(){let data={patient:{},test:current,rows:[]};["pName","pFather","pAge","pSex","pBlood","pMr","pPtId","pLab","pDate","pReg","pDest","pRef","pConsult"].forEach(id=>data.patient[id]=$(id).value);document.querySelectorAll("#resultRows tr").forEach(tr=>data.rows.push([...tr.querySelectorAll("input")].map(i=>i.value)));localStorage.setItem("latifLabDraft",JSON.stringify(data));alert("Draft is device par save ho gaya.");}
+function saveDraft(){let data={patient:{},test:current,rows:[]};["pName","pFather","pAge","pSex","pMr","pPtId","pLab","pDate","pReg","pDest","pConsult"].forEach(id=>data.patient[id]=$(id).value);document.querySelectorAll("#resultRows tr").forEach(tr=>data.rows.push([...tr.querySelectorAll("input")].map(i=>i.value)));localStorage.setItem("latifLabDraft",JSON.stringify(data));alert("Draft is device par save ho gaya.");}
 function loadDraft(){let raw=localStorage.getItem("latifLabDraft");if(!raw){alert("Koi saved draft nahi mila.");return}let d=JSON.parse(raw);Object.entries(d.patient||{}).forEach(([k,v])=>$(k).value=v);current=d.test||"RFT";$("testSelect").value=current;render();document.querySelectorAll("#resultRows tr").forEach((tr,i)=>{if(d.rows?.[i])tr.querySelectorAll("input").forEach((inp,j)=>inp.value=d.rows[i][j]??"")});updateView();}
 init();
 </script>
