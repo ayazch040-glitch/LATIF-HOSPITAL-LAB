@@ -1,75 +1,341 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latif Orthopedic Hospital Laboratory</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f9;color:#193348;font-family:Inter,Arial,sans-serif}
+header{background:#12354f;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;font-size:12px;letter-spacing:2px}
+main{max-width:1100px;margin:25px auto;padding:0 14px}
+.card{background:white;padding:22px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 15px #0000000b}
+h2{color:#12354f;margin-top:0}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8e0;border-radius:7px;font:inherit;margin-top:5px}
+label{font-size:12px;font-weight:700;display:block;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+button{background:#087e8b;color:white;border:0;border-radius:7px;padding:11px 17px;font-weight:700;cursor:pointer;margin:4px}
+.secondary{background:#e7eef3;color:#12354f}
+.testlist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.test{border:1px solid #dce5eb;padding:9px;border-radius:7px;font-size:13px}
+.test input{width:auto}
+.patient{padding:12px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.hidden{display:none!important}
+.status{font-size:13px;margin:10px 0;color:#087e8b}
+#report{max-width:850px;margin:20px auto;background:white;padding:35px;color:#172b3a}
+.rhead{text-align:center;border-bottom:2px solid #12354f;padding-bottom:15px}
+.rhead h1{font-size:24px;margin:0}
+.rmeta{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 0;border-bottom:1px solid #ccc;font-size:12px}
+.rtest{padding:12px 0;border-bottom:1px solid #ddd}
+.rtest h3{margin:0 0 8px;color:#12354f}
+.sign{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;gap:8px;margin-top:70px;font-size:11px}
+.sign strong{display:block;margin-bottom:5px}
+@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}.testlist{grid-template-columns:1fr 1fr}.patient{flex-direction:column;align-items:flex-start}}
+@media print{
+body{background:white}
+header,.no-print,main{display:none!important}
+#report{display:block!important;margin:0;padding:12mm;max-width:none;min-height:270mm;border:0}
+.sign{position:fixed;bottom:12mm;left:12mm;right:12mm;margin:0}
+@page{size:A4;margin:0}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>LATIF ORTHOPEDIC HOSPITAL</h1>
+<p>YOUR HEALTH IS OUR FIRST PRIORITY</p>
+</header>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCAAUVKwpAnvFZqCO6i1u-XL6QvC4FnrDE",
-  authDomain: "latif-hospital-lab-management.firebaseapp.com",
-  projectId: "latif-hospital-lab-management",
-  storageBucket: "latif-hospital-lab-management.firebasestorage.app",
-  messagingSenderId: "1029349358412",
-  appId: "1:1029349358412:web:2354620bb62ce73d35ade9",
-  measurementId: "G-FTXZXVD4N9"
+<main>
+<section id="login" class="card">
+<h2>Laboratory Login</h2>
+<label>Email<input id="email" type="email"></label>
+<label>Password<input id="password" type="password"></label>
+<button onclick="loginUser()">LOGIN</button>
+<div id="authStatus" class="status"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>New Patient Registration</h2>
+<div class="grid">
+<label>MR Number / PT ID<input id="mr" readonly></label>
+<label>Registration Date<input id="reg" readonly></label>
+<label>Reporting Date<input id="reportDate" type="datetime-local"></label>
+<label>Patient Name *<input id="name"></label>
+<label>Father / Husband Name<input id="father"></label>
+<label>Age<input id="age"></label>
+<label>Gender<select id="gender"><option value="">Select</option><option>Male</option><option>Female</option></select></label>
+<label>Consultant<input id="doctor"></label>
+<label>Sample From<input id="destination"></label>
+</div>
+<h3>Select Tests</h3>
+<div id="tests" class="testlist"></div>
+<label style="margin-top:15px">Other Test<input id="otherTest"></label>
+<button onclick="savePatient()">SAVE PATIENT</button>
+<button class="secondary" onclick="resetForm()">CLEAR</button>
+<div id="saveStatus" class="status"></div>
+</div>
+
+<div class="card">
+<h2>Patient Records</h2>
+<input id="search" placeholder="Search patient or MR number" oninput="renderPatients()">
+<div id="patients"></div>
+</div>
+
+<div id="resultPanel" class="card hidden">
+<h2>Enter Test Results</h2>
+<div id="resultInputs"></div>
+<button onclick="saveResults()">SAVE RESULTS</button>
+<button class="secondary" onclick="previewReport()">PREVIEW REPORT</button>
+<div id="resultStatus" class="status"></div>
+</div>
+<button onclick="logoutUser()" class="secondary">LOG OUT</button>
+</section>
+</main>
+
+<section id="report" class="hidden">
+<div class="rhead">
+<h1>LATIF ORTHOPEDIC HOSPITAL</h1>
+<p>YOUR HEALTH IS OUR FIRST PRIORITY</p>
+<h2>LABORATORY REPORT</h2>
+</div>
+<div id="reportPatient" class="rmeta"></div>
+<div id="reportResults"></div>
+<div class="sign">
+<div><strong>MR. AHSAN TUFAIL</strong>Medical Lab Technologist</div>
+<div><strong>Dr Latif Shehzad</strong>MBBS, MS Ortho (K.E.M.U)</div>
+<div><strong>Dr Anees Ch</strong>Pathologist</div>
+</div>
+</section>
+<div id="printButtons" class="no-print hidden" style="text-align:center">
+<button onclick="window.print()">PRINT / SAVE PDF</button>
+<button onclick="closeReport()" class="secondary">CLOSE</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig={
+apiKey:"AIzaSyCAAUVKwpAnvFZqCO6i1u-XL6QvC4FnrDE",
+authDomain:"latif-hospital-lab-management.firebaseapp.com",
+projectId:"latif-hospital-lab-management",
+storageBucket:"latif-hospital-lab-management.firebasestorage.app",
+messagingSenderId:"1029349358412",
+appId:"1:1029349358412:web:2354620bb62ce73d35ade9",
+measurementId:"G-FTXZXVD4N9"
 };
 
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
 
-// Firebase initialization
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
+let currentUser=null;
+let selectedPatient=null;
+let records=[];
+
+const testNames=[
+"CBC","ESR","LFT","RFT","HBsAg","Anti-HCV",
+"Anti-HIV","PT","APTT","INR","Cross Match",
+"RA Factor","Uric Acid","CRP","Blood Sugar Fasting",
+"Blood Sugar Random","HbA1c","Urine Complete Examination",
+"Stool Complete Examination","Lipid Profile","Calcium",
+"Vitamin D","TSH","T3","T4","Electrolytes"
+];
+
+const $=id=>document.getElementById(id);
+
+function message(id,text){$(id).textContent=text;}
+
+function makeMR(){
+return "LOH-"+Date.now().toString().slice(-9);
 }
 
-const labAuth = firebase.auth();
-const labDb = firebase.firestore();
-
-let labUser = null;
-let labStaff = null;
-let activeReportToken = null;
-
-function authMsg(message) {
-  const element = document.getElementById("authState");
-  if (element) element.textContent = message;
+function resetForm(){
+$("mr").value=makeMR();
+$("reg").value=new Date().toLocaleString();
+$("reportDate").value=new Date().toISOString().slice(0,16);
+["name","father","age","doctor","destination","otherTest"].forEach(id=>$(id).value="");
+$("gender").value="";
+document.querySelectorAll("#tests input").forEach(x=>x.checked=false);
 }
 
-// Login state and staff verification
-labAuth.onAuthStateChanged(async (user) => {
-  labUser = user || null;
-  labStaff = null;
+$("tests").innerHTML=testNames.map(t=>
+`<label class="test"><input type="checkbox" value="${t}"> ${t}</label>`
+).join("");
 
-  const saveButton = document.getElementById("saveOnlineBtn");
+resetForm();
 
-  if (!user) {
-    authMsg("Not signed in");
-    if (saveButton) saveButton.disabled = true;
-    return;
-  }
+async function loginUser(){
+message("authStatus","Signing in...");
+try{
+await auth.signInWithEmailAndPassword(
+$("email").value.trim(),
+$("password").value
+);
+}catch(e){
+message("authStatus",e.code+": "+e.message);
+}
+}
 
-  try {
-    const snapshot = await labDb
-      .collection("LAB_STAFF")
-      .doc(user.uid)
-      .get();
-
-    if (!snapshot.exists) {
-      authMsg("Staff profile not found");
-      await labAuth.signOut();
-      return;
-    }
-
-    const staffData = snapshot.data();
-    const role = String(staffData.role || "").toLowerCase();
-
-    if (!["admin", "lab"].includes(role)) {
-      authMsg("Account is not authorized as lab staff");
-      await labAuth.signOut();
-      return;
-    }
-
-    labStaff = staffData;
-    authMsg("Signed in: " + (staffData.name || user.email));
-
-    if (saveButton) saveButton.disabled = false;
-
-  } catch (error) {
-    authMsg("Staff access check failed: " + error.message);
-    if (saveButton) saveButton.disabled = true;
-    console.error("Firebase staff check:", error);
-  }
+auth.onAuthStateChanged(async user=>{
+currentUser=user;
+if(!user){
+$("login").classList.remove("hidden");
+$("dashboard").classList.add("hidden");
+return;
+}
+try{
+const staff=await db.collection("LAB_STAFF").doc(user.uid).get();
+if(!staff.exists){
+message("authStatus","Staff profile not found in LAB_STAFF.");
+await auth.signOut();
+return;
+}
+const role=String(staff.data().role||"").toLowerCase();
+if(!["admin","lab"].includes(role)){
+message("authStatus","Unauthorized staff account.");
+await auth.signOut();
+return;
+}
+$("login").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+resetForm();
+loadPatients();
+}catch(e){
+message("authStatus","Staff verification failed: "+e.message);
+}
 });
+
+async function savePatient(){
+const name=$("name").value.trim();
+if(!name){message("saveStatus","Patient name is required.");return;}
+let selected=[...document.querySelectorAll("#tests input:checked")].map(x=>x.value);
+if($("otherTest").value.trim())selected.push($("otherTest").value.trim());
+if(!selected.length){message("saveStatus","Please select a test.");return;}
+
+const mr=$("mr").value;
+const data={
+mrNo:mr,
+patientName:name,
+fatherName:$("father").value.trim(),
+age:$("age").value.trim(),
+gender:$("gender").value,
+doctor:$("doctor").value.trim(),
+destination:$("destination").value.trim(),
+registrationDate:new Date().toISOString(),
+reportDate:$("reportDate").value,
+tests:selected,
+results:{},
+createdBy:currentUser.uid,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+};
+try{
+await db.collection("LAB_PATIENTS").doc(mr).set(data);
+message("saveStatus","Patient saved. MR Number: "+mr);
+resetForm();
+loadPatients();
+}catch(e){
+message("saveStatus","Save failed: "+e.message);
+}
+}
+
+async function loadPatients(){
+try{
+const snap=await db.collection("LAB_PATIENTS")
+.orderBy("createdAt","desc").limit(200).get();
+records=snap.docs.map(d=>({id:d.id,...d.data()}));
+renderPatients();
+}catch(e){
+$("patients").textContent="Database error: "+e.message;
+}
+}
+
+function renderPatients(){
+const q=$("search").value.toLowerCase();
+const filtered=records.filter(p=>
+(p.patientName||"").toLowerCase().includes(q)||
+(p.mrNo||"").toLowerCase().includes(q)
+);
+$("patients").innerHTML=filtered.map(p=>`
+<div class="patient">
+<div><strong>${safe(p.patientName)}</strong><br>
+<small>${safe(p.mrNo)} | ${safe((p.tests||[]).join(", "))}</small></div>
+<div>
+<button onclick="editResults('${p.id}')">RESULTS</button>
+<button onclick="showReport('${p.id}')">REPORT</button>
+</div></div>`).join("")||"No patients found.";
+}
+
+function safe(s){
+return String(s||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function editResults(id){
+selectedPatient=records.find(p=>p.id===id);
+$("resultPanel").classList.remove("hidden");
+$("resultInputs").innerHTML=(selectedPatient.tests||[]).map((t,i)=>`
+<label>${safe(t)} — Result / Parameters / Units
+<textarea data-index="${i}" rows="3">${safe(selectedPatient.results?.[t]||"")}</textarea>
+</label>`).join("");
+$("resultPanel").scrollIntoView({behavior:"smooth"});
+}
+
+async function saveResults(){
+if(!selectedPatient)return;
+const results={...(selectedPatient.results||{})};
+document.querySelectorAll("[data-index]").forEach((el,i)=>{
+results[selectedPatient.tests[i]]=el.value;
+});
+try{
+await db.collection("LAB_PATIENTS").doc(selectedPatient.id).update({results});
+selectedPatient.results=results;
+message("resultStatus","Results saved successfully.");
+}catch(e){
+message("resultStatus","Save error: "+e.message);
+}
+}
+
+function showReport(id){
+selectedPatient=records.find(p=>p.id===id);
+previewReport();
+}
+
+function previewReport(){
+if(!selectedPatient)return;
+const p=selectedPatient;
+$("reportPatient").innerHTML=`
+<div><b>Patient:</b> ${safe(p.patientName)}</div>
+<div><b>MR Number:</b> ${safe(p.mrNo)}</div>
+<div><b>Father/Husband:</b> ${safe(p.fatherName)}</div>
+<div><b>Age/Gender:</b> ${safe(p.age)} / ${safe(p.gender)}</div>
+<div><b>Consultant:</b> ${safe(p.doctor)}</div>
+<div><b>Registration:</b> ${safe(new Date(p.registrationDate).toLocaleString())}</div>
+<div><b>Sample From:</b> ${safe(p.destination)}</div>
+<div><b>Report Date:</b> ${safe(p.reportDate)}</div>`;
+$("reportResults").innerHTML=(p.tests||[]).map(t=>`
+<div class="rtest"><h3>${safe(t)}</h3>
+<div style="white-space:pre-wrap;font-size:13px;line-height:1.6">${safe(p.results?.[t]||"Result pending")}</div>
+</div>`).join("");
+$("report").classList.remove("hidden");
+$("printButtons").classList.remove("hidden");
+$("report").scrollIntoView();
+}
+
+function closeReport(){
+$("report").classList.add("hidden");
+$("printButtons").classList.add("hidden");
+}
+
+function logoutUser(){auth.signOut();}
+</script>
+</body>
+</html>
