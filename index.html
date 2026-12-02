@@ -63,7 +63,6 @@ td input:focus{outline:none;border-bottom:1px solid #174b70}
     <div class="field"><label>Sex</label><select id="pSex"><option>Male</option><option>Female</option><option>Other</option></select></div>
     <div class="field"><label>MR Number (Auto)</label><input id="pMr" readonly></div>
     <div class="field"><label>PT ID (Auto)</label><input id="pPtId" readonly></div>
-    <div class="field"><label>Lab #</label><input id="pLab"></div>
     <div class="field"><label>Reporting Date</label><input id="pDate" type="date"></div>
     <div class="field"><label>Registration Location</label><input id="pReg" value="MURIDKE"></div>
     <div class="field"><label>Destination Location</label><input id="pDest" value="MURIDKE"></div>
@@ -107,7 +106,6 @@ td input:focus{outline:none;border-bottom:1px solid #174b70}
     <div class="interpret">Graph is a visual aid only. Numerical result and laboratory reference interval remain the primary report information.</div>
   </div>
   <div class="method" id="methodText"></div>
-  <div class="comment"><b>Remarks:</b> <input id="remarks" placeholder="Optional laboratory remarks" style="width:85%"></div>
   <div class="verify">Electronically Verified Report — No Signature(s) Required</div>
   <footer class="footer">
     <div><strong>MR. AHSAN TUFAIL</strong><small>MEDICAL LAB TECHNOLOGIST</small></div>
@@ -190,12 +188,12 @@ function init(){
  const sel=$("testSelect"); Object.keys(profiles).forEach(k=>{let o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});
  sel.addEventListener("change",()=>{current=sel.value;render()});
  $("pDate").value=new Date().toISOString().slice(0,10);
-  ["pName","pFather","pAge","pSex","pMr","pPtId","pLab","pDate","pReg","pDest","pConsult"].forEach(id=>$(id).addEventListener("input",()=>{renderPatient();updateView()}));
+  ["pName","pFather","pAge","pSex","pMr","pPtId","pDate","pReg","pDest","pConsult"].forEach(id=>$(id).addEventListener("input",()=>{renderPatient();updateView()}));
  sel.value=current;render();
 }
 function renderPatient(){
  const date=$("pDate").value?new Date($("pDate").value+"T00:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase():"";
- const left=[["Patient Name",$("pName").value],["Father / Husband Name",$("pFather").value],["Age / Sex",[$("pAge").value,$("pAge").value?"Years":"",$("pSex").value].filter(Boolean).join(" / ")],["MR Number",$("pMr").value],["PT ID",$("pPtId").value],["Lab #",$("pLab").value]];
+ const left=[["Patient Name",$("pName").value],["Father / Husband Name",$("pFather").value],["Age / Sex",[$("pAge").value,$("pAge").value?"Years":"",$("pSex").value].filter(Boolean).join(" / ")],["MR Number",$("pMr").value],["PT ID",$("pPtId").value]];
  const right=[["Reporting Date",date],["Registration Location",$("pReg").value],["Destination Location",$("pDest").value],["Consultant",$("pConsult").value],["", ""],["", ""]];
  $("patientInfo").innerHTML=[left,right].map(col=>col.map(([a,b])=>`<div class="patient-item"><b>${esc(a)}${a?" :":""}</b><span>${esc(b)}</span></div>`).join("")).join("");
 }
@@ -203,7 +201,6 @@ function render(){
  const p=profiles[current]; $("heading").value=p.head;$("subheading").value=p.sub;$("reportHeading").textContent=p.head;$("reportSubheading").textContent=p.sub;
  $("methodText").textContent=p.method||($("methodInput").value? "Methodology: "+$("methodInput").value:"");
  $("methodInput").oninput=()=>{$("methodText").textContent=$("methodInput").value?"Methodology: "+$("methodInput").value:""};
- $("remarks").value="";
  $("resultRows").innerHTML=p.rows.map((r,i)=>rowHTML(r,i)).join("");
  $("resultRows").querySelectorAll("input").forEach(inp=>inp.addEventListener("input",updateView));
  renderPatient();updateView();
@@ -251,7 +248,7 @@ function updateView(){
  $("graph").innerHTML=graph.slice(0,12).map(g=>`<div class="graph-row"><b>${esc(g.name)}</b><div class="track"><div class="range" style="left:${g.left}%;width:${g.width}%"></div><div class="marker" style="left:${g.pos}%"></div></div><div class="graph-value">${esc(g.value)} ${esc(g.unit)}</div></div>`).join("");
  renderPatient();
 }
-function saveDraft(){let data={patient:{},test:current,rows:[]};["pName","pFather","pAge","pSex","pMr","pPtId","pLab","pDate","pReg","pDest","pConsult"].forEach(id=>data.patient[id]=$(id).value);document.querySelectorAll("#resultRows tr").forEach(tr=>data.rows.push([...tr.querySelectorAll("input")].map(i=>i.value)));localStorage.setItem("latifLabDraft",JSON.stringify(data));alert("Draft is device par save ho gaya.");}
+function saveDraft(){let data={patient:{},test:current,rows:[]};["pName","pFather","pAge","pSex","pMr","pPtId","pDate","pReg","pDest","pConsult"].forEach(id=>data.patient[id]=$(id).value);document.querySelectorAll("#resultRows tr").forEach(tr=>data.rows.push([...tr.querySelectorAll("input")].map(i=>i.value)));localStorage.setItem("latifLabDraft",JSON.stringify(data));alert("Draft is device par save ho gaya.");}
 function loadDraft(){let raw=localStorage.getItem("latifLabDraft");if(!raw){alert("Koi saved draft nahi mila.");return}let d=JSON.parse(raw);Object.entries(d.patient||{}).forEach(([k,v])=>$(k).value=v);current=d.test||"RFT";$("testSelect").value=current;render();document.querySelectorAll("#resultRows tr").forEach((tr,i)=>{if(d.rows?.[i])tr.querySelectorAll("input").forEach((inp,j)=>inp.value=d.rows[i][j]??"")});updateView();}
 init();
 </script>
