@@ -66,10 +66,9 @@ td input:focus{outline:none;border-bottom:1px solid #174b70}
   <h1>LATIF ORTHOPEDIC HOSPITAL — Laboratory Report System</h1>
   <p>MR Number aur PT ID automatically generate honge. Patient details enter karein, rate list se multiple tests add karein, har test ke results fill karein aur sab reports ek combined PDF mein print karein.</p>
   <div id="staffAuth" style="padding:10px;background:#eef5f9;border:1px solid #bfd0dc;border-radius:6px;margin:10px 0">
-    <b>Latif Hospital Lab Access</b> <span id="authState" style="font-size:12px;margin-left:8px">Checking saved secure session...</span>
-    <div class="actions" id="loginControls"><input id="staffEmail" type="email" placeholder="First-time staff email" style="max-width:240px"><input id="staffPassword" type="password" placeholder="Password" style="max-width:200px"><button type="button" onclick="staffLogin()">Sign in once</button></div>
+    <b>Latif Hospital Lab</b> <span id="authState" style="font-size:12px;margin-left:8px">Connecting securely...</span>
     <div class="actions"><button type="button" id="saveOnlineBtn" onclick="saveReportOnline()" disabled>Save Online & Generate QR</button></div>
-    <div class="hint" id="authHint">After the first successful sign-in, this browser remembers the secure session. You should not need to sign in each time unless you sign out, clear browser data, or the session expires.</div>
+    <div class="hint" id="authHint">No staff login is required. Online QR publishing uses a background Firebase anonymous session; enable Anonymous sign-in in Firebase Authentication. If it is unavailable, patient entry, draft saving and printing still work on this device.</div>
   </div>
   <div id="portalView" style="display:none;max-width:900px;margin:24px auto;background:white;padding:24px;border:1px solid #ccd4da;border-radius:8px"></div>
   <div id="editorView">
@@ -100,6 +99,7 @@ td input:focus{outline:none;border-bottom:1px solid #174b70}
     <span id="selectedSummary" class="selected-summary">No tests added yet</span>
   </div>
   <div class="actions">
+    <button onclick="newPatient()" class="secondary">+ New Patient</button>
     <button onclick="printAllReports()">Print All Tests — Combined PDF</button>
     <button class="secondary" onclick="addRow()">+ Add Parameter</button>
     <button class="secondary" onclick="resetResults()">Clear Results</button>
@@ -149,10 +149,8 @@ const profiles = {
   ["Monocytes","","%","2–10",2,10],["Eosinophils","","%","1–6",1,6],["Basophils","","%","0–2",0,2],
   ["Platelets","","10^3/µL","150–400",150,400],["ESR","","mm/hr","Age/sex dependent",0,20]
  ]},
- "RFT": {head:"BIOCHEMISTRY REPORT",sub:"RENAL FUNCTIONAL TEST",rows:[
-  ["Urea","","mg/dL","15–50",15,50],["Creatinine","","mg/dL","0.7–1.1",0.7,1.1],
-  ["BUN","","mg/dL","7–20",7,20],["Uric Acid","","mg/dL","Male 3.0–7.0; Female 2.4–5.7",3,7],
-  ["eGFR","","mL/min/1.73m²","Interpret according to validated equation",60,120]
+ "RFT": {head:"BIOCHEMISTRY REPORT",sub:"RENAL FUNCTION TEST",rows:[
+  ["Urea","","mg/dL","15–50",15,50],["Creatinine","","mg/dL","0.7–1.1",0.7,1.1]
  ]},
  "LFT": {head:"BIOCHEMISTRY REPORT",sub:"LIVER FUNCTIONAL TEST",rows:[
   ["Bilirubin Total","","mg/dL","0.2–1.0",0.2,1],["Bilirubin Direct","","mg/dL","0.0–0.3",0,0.3],
@@ -210,11 +208,20 @@ function assignPatientIds(){
  if(!$ ("pMr").value) $("pMr").value=makeAutoId("MR");
  if(!$ ("pPtId").value) $("pPtId").value=makeAutoId("PT");
 }
+function localDateValue(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function newPatient(){
+ ["pName","pFather","pAge"].forEach(id=>$(id).value="");
+ $("pSex").value="Male";$("pMr").value=makeAutoId("MR");$("pPtId").value=makeAutoId("PT");
+ $("pDate").value=localDateValue();$("pReg").value="MURIDKE";$("pDest").value="MURIDKE";$("pConsult").value="SELF";
+ selectedChecks.clear();selectedTests=[];activeTestIndex=-1;
+ $("methodInput").value="";$("reportQR").style.display="none";$("qrCaption").textContent="SCAN FOR ONLINE REPORT";
+ renderTestPicker();renderTestSelect();$("selectedSummary").textContent="No tests added yet";render();window.scrollTo({top:0,behavior:"smooth"});
+}
 function init(){
  assignPatientIds();
  const sel=$("testSelect");
  sel.addEventListener("change",()=>{captureActiveRows();activeTestIndex=Number(sel.value);render()});
- $("pDate").value=new Date().toISOString().slice(0,10);
+ $("pDate").value=localDateValue();
  ["pName","pFather","pAge","pSex","pMr","pPtId","pDate","pReg","pDest","pConsult"].forEach(id=>$(id).addEventListener("input",()=>{renderPatient();updateView()}));
  renderTestPicker();renderTestSelect();render();
 }
@@ -366,28 +373,23 @@ function printAllReports(){
 }
 
 
-// Firebase-backed QR report portal
+// Firebase-backed QR report portal. No visible staff login is used.
 const firebaseConfig={apiKey:"AIzaSyCAAUVKwpAnvFZqCO6i1u-XLQ6QvC4FnrDE",authDomain:"latif-hospital-lab-management.firebaseapp.com",projectId:"latif-hospital-lab-management",storageBucket:"latif-hospital-lab-management.firebasestorage.app",messagingSenderId:"1029349358412",appId:"1:1029349358412:web:2354620bb62ce73d35ade9",measurementId:"G-FTXZXVD4N9"};
 firebase.initializeApp(firebaseConfig);
 const labAuth=firebase.auth(), labDb=firebase.firestore();
-// Remember the staff sign-in on this browser between visits.
-labAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e=>console.error('Auth persistence:',e));
-let labUser=null, labStaff=null, activeReportToken=null;
+let labUser=null, activeReportToken=null;
 function authMsg(t){const e=$("authState");if(e)e.textContent=t;}
 labAuth.onAuthStateChanged(async user=>{
- labUser=user||null;labStaff=null;
- if(!user){authMsg('First-time secure sign-in required');if($("saveOnlineBtn"))$("saveOnlineBtn").disabled=true;if($("loginControls"))$("loginControls").style.display='flex';return;}
- try{const snap=await labDb.collection('LAB_STAFF').doc(user.uid).get();
-  if(!snap.exists||!['admin','lab'].includes(String(snap.data().role||'').toLowerCase())){authMsg('Account is not authorized as lab staff');await labAuth.signOut();return;}
-  labStaff=snap.data();authMsg('Secure session active: '+(labStaff.name||user.email));$("saveOnlineBtn").disabled=false;if($("loginControls"))$("loginControls").style.display='none';
- }catch(e){authMsg('Staff access check failed: '+e.message);$("saveOnlineBtn").disabled=true;if($("loginControls"))$("loginControls").style.display='flex';console.error('Staff access check failed:',e);}
+ labUser=user||null;
+ if(user){authMsg('Connected — no staff login required');$("saveOnlineBtn").disabled=false;return;}
+ authMsg('Connecting securely in background...');$("saveOnlineBtn").disabled=true;
+ try{await labAuth.signInAnonymously();}
+ catch(e){authMsg('Online QR unavailable: '+e.message);$("saveOnlineBtn").disabled=true;console.error('Anonymous Firebase sign-in failed:',e);}
 });
-async function staffLogin(){try{await labAuth.signInWithEmailAndPassword($("staffEmail").value.trim(),$("staffPassword").value);}catch(e){alert('Login failed: '+e.message);}}
-async function staffLogout(){try{await labAuth.signOut();}catch(e){alert(e.message);}}
 function secureToken(){const b=new Uint8Array(24);crypto.getRandomValues(b);return Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');}
 function reportPayload(token){captureActiveRows();return {token,patient:{name:$('pName').value.trim(),father:$('pFather').value.trim(),age:$('pAge').value,sex:$('pSex').value,mr:$('pMr').value,ptId:$('pPtId').value,date:$('pDate').value,reg:$('pReg').value,dest:$('pDest').value,consultant:$('pConsult').value},tests:selectedTests.map(t=>({name:t.name,code:t.code,head:(t.profileKey&&profiles[t.profileKey]?profiles[t.profileKey].head:'LABORATORY REPORT'),sub:(t.profileKey&&profiles[t.profileKey]?profiles[t.profileKey].sub:t.name),method:t.method||'',rows:(t.rows||[]).map(r=>({name:r[0]||'',value:r[1]||'',unit:r[2]||'',range:r[3]||''}))})),hospital:'LATIF ORTHOPEDIC HOSPITAL',published:true,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:labUser.uid};}
 async function saveReportOnline(){
- if(!labUser||!labStaff)return alert('Please login with an authorized lab staff account.');
+ if(!labUser)return alert('Online publishing is not connected. Enable Anonymous sign-in in Firebase Authentication, then refresh this page.');
  if(!$('pName').value.trim())return alert('Patient name is required.');
  if(!selectedTests.length)return alert('Please add at least one test.');
  if(!confirm('Publish this report online? Anyone with its unique QR link will be able to view this report.'))return;
