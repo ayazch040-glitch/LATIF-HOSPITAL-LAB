@@ -319,6 +319,8 @@ function rangeBounds(rangeText, sex){
  return {lo:0,hi:nums[0]};
 }
 function updateView(){
+  $("graphWrap").style.display=graph.length?"block":"none";
+$("graph").innerHTML=graph.slice(0,12).map(g=>`<div class="graph-row"><b>${esc(g.name)}</b><div class="track"><div class="range" style="left:${g.left}%;width:${g.width}%"></div><div class="marker" style="left:${g.pos}%"></div></div><div class="graph-value">${esc(g.value)} ${esc(g.unit)}</div></div>`).join("");
  let graph=[];
  document.querySelectorAll("#resultRows tr").forEach(tr=>{
   const result=tr.querySelector(".test-result"), rangeInput=tr.querySelector(".test-range");
